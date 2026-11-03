@@ -28,10 +28,12 @@ void list_clear_list(LinkedList *list)
 	list->tail = NULL;
 }
 
-void list_free_list(LinkedList *list)
+void list_free_list(LinkedList **list)
 {
-	list_clear_list(list);
-	free(list);
+	if (list == NULL) return;
+	list_clear_list(*list);
+	free(*list);
+	*list = NULL;
 }
 
 int list_push_front(LinkedList *list, int value)

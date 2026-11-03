@@ -16,7 +16,7 @@ typedef struct
 
 LinkedList *list_create_list();
 void list_clear_list(LinkedList *list);
-void list_free_list(LinkedList *list);
+void list_free_list(LinkedList **list);
 int list_push_front(LinkedList *list, int value);
 int list_push_back(LinkedList *list, int value);
 int list_pop_front(LinkedList *list);
