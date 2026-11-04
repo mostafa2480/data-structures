@@ -85,8 +85,7 @@ void test_list_push_front()
 		current = current->next;
 	}
 	assert(count == total);
-	list_clear_list(list);
-	free(list);
+	list_free_list(&list);
 }
 
 void test_list_push_back()
@@ -143,8 +142,7 @@ void test_list_push_back()
 		current = current->next;
 	}
 	assert(count == total);
-	list_clear_list(list);
-	free(list);
+	list_free_list(&list);
 }
 
 void test_list_pop_front()
@@ -235,6 +233,56 @@ void test_list_pop_back()
 	free(list);
 }
 
+void test_list_insert_before()
+{
+	LinkedList *list = list_create_list();
+	list_insert_before(list, list->head, 3);
+	assert(list->head == list->tail);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == NULL);
+	assert(list->head->value == 3);
+	list_insert_before(list, list->head, 1);
+	assert(list->head != list->tail);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == list->tail);
+	assert(list->tail->prev == list->head);
+	assert(list->tail->next == NULL);
+	assert(list->head->value == 1);
+	assert(list->tail->value == 3);
+	list_insert_before(list, list->tail, 2);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == list->tail->prev);
+	assert(list->head->next->prev == list->head);
+	assert(list->head->next->next == list->tail);
+	assert(list->tail->next == NULL);
+	assert(list->head->value == 1);
+	assert(list->head->next->value == 2);
+	assert(list->tail->value == 3);
+	list_clear_list(list);
+	int total = 1000;
+	for (int i = 1; i <= total; i++) list_insert_before(list, list->head, i);
+	list_Node *current = list->head;
+	int expected_value = total;
+	int count = 0;
+	while(current != NULL)
+	{
+		assert(current->value == expected_value);
+		if (current->next != NULL)
+		{
+			assert(current->next->prev == current);
+			assert(current->next->value == expected_value - 1);
+		}
+		else assert(current == list->tail);
+		if (current->prev != NULL) assert(current->prev->next == current);
+		else assert(current == list->head);
+		expected_value--;
+		count++;
+		current = current->next;
+	}
+	assert(count == total);
+	list_free_list(&list);
+}
+
 void run_linked_list_tests()
 {
 	printf("running linked list tests...\n");
@@ -246,6 +294,7 @@ void run_linked_list_tests()
 	test_list_push_back();
 	test_list_pop_front();
 	test_list_pop_back();
+	test_list_insert_before();
 
 	printf("linked list tests passed\n");
 }
