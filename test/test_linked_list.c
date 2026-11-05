@@ -283,6 +283,112 @@ void test_list_insert_before()
 	list_free_list(&list);
 }
 
+void test_list_insert_after()
+{
+	LinkedList *list = list_create_list();
+	list_insert_after(list, list->head, 1);
+	assert(list->head == list->tail);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == NULL);
+	assert(list->head->value == 1);
+	list_insert_after(list, list->head, 3);
+	assert(list->head != list->tail);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == list->tail);
+	assert(list->tail->prev == list->head);
+	assert(list->tail->next == NULL);
+	assert(list->head->value == 1);
+	assert(list->tail->value == 3);
+	list_insert_after(list, list->head, 2);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == list->tail->prev);
+	assert(list->head->next->prev == list->head);
+	assert(list->head->next->next == list->tail);
+	assert(list->tail->next == NULL);
+	assert(list->head->value == 1);
+	assert(list->head->next->value == 2);
+	assert(list->tail->value == 3);
+	list_clear_list(list);
+	int total = 1000;
+	for (int i = 1; i <= total; i++) list_insert_after(list, list->tail, i);
+	list_Node *current = list->head;
+	int expected_value = 1;
+	int count = 0;
+	while (current != NULL)
+	{
+		assert(current->value == expected_value);
+		if (current->next != NULL)
+		{
+			assert(current->next->prev == current);
+			assert(current->next->value == expected_value + 1);
+		}
+		else assert(current == list->tail);
+		if (current->prev != NULL) assert(current->prev->next == current);
+		else assert(current == list->head);
+		expected_value++;
+		count++;
+		current = current->next;
+	}
+	assert(count == total);
+	list_free_list(&list);
+}
+
+void test_list_delete_node()
+{
+	LinkedList *list = list_create_list();
+	list_push_back(list, 1);
+	list_push_back(list, 2);
+	list_push_back(list, 3);
+	list_push_back(list, 4);
+	list_delete_node(list, list->head->next);
+	assert(list->head != list->tail);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == list->tail->prev);
+	assert(list->head->next->prev == list->head);
+	assert(list->head->next->next == list->tail);
+	assert(list->tail->next == NULL);
+	assert(list->head->value == 1);
+	assert(list->head->next->value == 3);
+	assert(list->tail->value == 4);
+	list_delete_node(list, list->head);
+	assert(list->head != list->tail);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == list->tail);
+	assert(list->tail->prev == list->head);
+	assert(list->tail->next == NULL);
+	assert(list->head->value == 3);
+	assert(list->tail->value == 4);
+	list_delete_node(list, list->tail);
+	assert(list->head == list->tail);
+	assert(list->head->prev == NULL);
+	assert(list->head->next == NULL);
+	assert(list->head->value == 3);
+	list_delete_node(list, list->head);
+	assert(list->head == NULL);
+	assert(list->tail == NULL);
+	int total = 1000;
+	for (int i = 1; i <= total; i++) list_push_back(list, i);
+	list_Node *current = list->tail;
+	list_Node *prev = current->prev;
+	int expected_value = 1000;
+	int count = 0;
+	while (current != NULL)
+	{
+		assert(current->value == expected_value);
+		if (prev != NULL) assert(prev->value == expected_value - 1);
+		else assert(current == list->head);
+		list_delete_node(list, list->tail);
+		if (list->tail != NULL) assert(list->tail->next == NULL);
+		if (prev != NULL) assert(prev->next == NULL);
+		expected_value--;
+		count++;
+		current = prev;
+		if (current != NULL) prev = current->prev;
+	}
+	assert(count == total);
+	free(list);
+}
+
 void run_linked_list_tests()
 {
 	printf("running linked list tests...\n");
@@ -295,6 +401,8 @@ void run_linked_list_tests()
 	test_list_pop_front();
 	test_list_pop_back();
 	test_list_insert_before();
+	test_list_insert_after();
+	test_list_delete_node();
 
 	printf("linked list tests passed\n");
 }
