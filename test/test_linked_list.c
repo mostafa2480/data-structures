@@ -5,7 +5,7 @@
 
 void test_list_create_list()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	assert(list != NULL);
 	assert(list->head == NULL);
 	assert(list->tail == NULL);
@@ -14,7 +14,7 @@ void test_list_create_list()
 
 void test_list_clear_list()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	for (int i = 1; i <= 1000; i++) list_push_back(list, i);
 	list_clear_list(list);
 	assert(list != NULL);
@@ -25,7 +25,7 @@ void test_list_clear_list()
 
 void test_list_free_list()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	for (int i = 1; i <= 1000; i++) list_push_back(list, i);
 	list_free_list(&list);
 	assert(list == NULL);
@@ -33,7 +33,7 @@ void test_list_free_list()
 
 void test_list_push_front()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	list_push_front(list, 1);
 	assert(list->head != NULL);
 	assert(list->tail != NULL);
@@ -90,7 +90,7 @@ void test_list_push_front()
 
 void test_list_push_back()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	list_push_back(list, 1);
 	assert(list->head != NULL);
 	assert(list->tail != NULL);
@@ -147,7 +147,7 @@ void test_list_push_back()
 
 void test_list_pop_front()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	list_push_back(list, 1);
 	list_push_back(list, 2);
 	list_push_back(list, 3);
@@ -191,7 +191,7 @@ void test_list_pop_front()
 
 void test_list_pop_back()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	list_push_back(list, 1);
 	list_push_back(list, 2);
 	list_push_back(list, 3);
@@ -235,7 +235,7 @@ void test_list_pop_back()
 
 void test_list_insert_before()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	list_insert_before(list, list->head, 3);
 	assert(list->head == list->tail);
 	assert(list->head->prev == NULL);
@@ -285,7 +285,7 @@ void test_list_insert_before()
 
 void test_list_insert_after()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	list_insert_after(list, list->head, 1);
 	assert(list->head == list->tail);
 	assert(list->head->prev == NULL);
@@ -335,7 +335,7 @@ void test_list_insert_after()
 
 void test_list_delete_node()
 {
-	LinkedList *list = list_create_list();
+	list_LinkedList *list = list_create_list();
 	list_push_back(list, 1);
 	list_push_back(list, 2);
 	list_push_back(list, 3);

@@ -12,17 +12,17 @@ typedef struct
 {
 	list_Node *head;
 	list_Node *tail;
-} LinkedList;
+} list_LinkedList;
 
-LinkedList *list_create_list();
-void list_clear_list(LinkedList *list);
-void list_free_list(LinkedList **list);
-int list_push_front(LinkedList *list, int value);
-int list_push_back(LinkedList *list, int value);
-int list_pop_front(LinkedList *list);
-int list_pop_back(LinkedList *list);
-int list_insert_before(LinkedList *list, list_Node *node, int value);
-int list_insert_after(LinkedList *list, list_Node *node, int value);
-int list_delete_node(LinkedList *list, list_Node *node);
+list_LinkedList *list_create_list();
+void list_clear_list(list_LinkedList *list);
+void list_free_list(list_LinkedList **list);
+int list_push_front(list_LinkedList *list, int value);
+int list_push_back(list_LinkedList *list, int value);
+int list_pop_front(list_LinkedList *list);
+int list_pop_back(list_LinkedList *list);
+int list_insert_before(list_LinkedList *list, list_Node *node, int value);
+int list_insert_after(list_LinkedList *list, list_Node *node, int value);
+int list_delete_node(list_LinkedList *list, list_Node *node);
 
 #endif

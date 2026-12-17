@@ -1,9 +1,9 @@
 #include <stdlib.h>
 #include "linked_list.h"
 
-LinkedList *list_create_list()
+list_LinkedList *list_create_list()
 {
-	LinkedList *list = malloc(sizeof(LinkedList));
+	list_LinkedList *list = malloc(sizeof(list_LinkedList));
 	if (list == NULL) return NULL;
 
 	list->head = NULL;
@@ -11,7 +11,7 @@ LinkedList *list_create_list()
 	return list;
 }
 
-void list_clear_list(LinkedList *list)
+void list_clear_list(list_LinkedList *list)
 {
 	if (list == NULL) return;
 
@@ -28,7 +28,7 @@ void list_clear_list(LinkedList *list)
 	list->tail = NULL;
 }
 
-void list_free_list(LinkedList **list)
+void list_free_list(list_LinkedList **list)
 {
 	if (list == NULL) return;
 	list_clear_list(*list);
@@ -36,7 +36,7 @@ void list_free_list(LinkedList **list)
 	*list = NULL;
 }
 
-int list_push_front(LinkedList *list, int value)
+int list_push_front(list_LinkedList *list, int value)
 {
 	if (list == NULL) return 0;
 
@@ -63,7 +63,7 @@ int list_push_front(LinkedList *list, int value)
 	return 1;
 }
 
-int list_push_back(LinkedList *list, int value)
+int list_push_back(list_LinkedList *list, int value)
 {
 	if (list == NULL) return 0;
 
@@ -90,7 +90,7 @@ int list_push_back(LinkedList *list, int value)
 	return 1;
 }
 
-int list_pop_front(LinkedList *list)
+int list_pop_front(list_LinkedList *list)
 {
 	if (list == NULL) return -1;
 
@@ -110,7 +110,7 @@ int list_pop_front(LinkedList *list)
 	return 1;
 }
 
-int list_pop_back(LinkedList *list)
+int list_pop_back(list_LinkedList *list)
 {
 	if (list == NULL) return -1;
 
@@ -130,7 +130,7 @@ int list_pop_back(LinkedList *list)
 	return 1;
 }
 
-int list_insert_before(LinkedList *list, list_Node *node, int value)
+int list_insert_before(list_LinkedList *list, list_Node *node, int value)
 {
 	if (list == NULL) return 0;
 
@@ -165,7 +165,7 @@ int list_insert_before(LinkedList *list, list_Node *node, int value)
 	return 1;
 }
 
-int list_insert_after(LinkedList *list, list_Node *node, int value)
+int list_insert_after(list_LinkedList *list, list_Node *node, int value)
 {
 	if (list == NULL) return 0;
 
@@ -200,7 +200,7 @@ int list_insert_after(LinkedList *list, list_Node *node, int value)
 	return 1;
 }
 
-int list_delete_node(LinkedList *list, list_Node *node)
+int list_delete_node(list_LinkedList *list, list_Node *node)
 {
 	if (list == NULL) return -1;
 
